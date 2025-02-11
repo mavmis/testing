@@ -1,0 +1,36 @@
+This files describes API changes for examtest_testing access rule plugins.
+
+Overview of this plugin type at http://docs.moodle.org/dev/examtest_testing_access_rules
+
+=== 4.2 ===
+
+* Note that class examtest_testing_preflight_check_form has been renamed to
+  examtest_testing\form\preflight_check_form.
+* The base class examtest_testing_access_rule_base has been moved to examtest_testing\local\access_rule_base.
+  Please:
+  1. update your class declaration to ... extends access_rule_base {
+  2. Add use examtest_testing\local\access_rule_base;
+  3. Remove require_once($CFG->dirroot . '/mod/exam/test/testing/accessrule/accessrulebase.php');
+
+
+=== 2.8, 2.7.1, 2.6.4 and 2.5.7 ===
+
+* New static method delete_settings for access rules, which is called when a
+  examtest_testing is deleted.
+
+
+=== 2.4 and 2.3.4 ===
+
+* Replaced time_left() with new time_left_display() and end_time() functions.
+
+
+=== 2.3 ===
+
+* This plugin type now supports cron in the standard way. If required, Create a
+  lib.php file containing
+function examtest_testingaccess_mypluginname_cron() {};
+
+
+=== 2.2 ===
+
+* This plugin type was new in Moodle 2.2!

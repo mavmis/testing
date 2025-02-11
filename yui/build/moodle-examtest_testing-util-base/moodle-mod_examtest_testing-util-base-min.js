@@ -1,0 +1,1 @@
+YUI.add("moodle-examtest_testing-util-base",function(o,d){o.namespace("Moodle.examtest_testing.util")},"@VERSION@");

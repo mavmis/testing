@@ -1,0 +1,14 @@
+{
+    "moodle-examtest_testing-toolboxes": {
+        "requires": [
+            "base",
+            "node",
+            "event",
+            "event-key",
+            "io",
+            "moodle-examtest_testing-examtest_testingbase",
+            "moodle-examtest_testing-util-slot",
+            "moodle-core-notification-ajaxexception"
+        ]
+    }
+}

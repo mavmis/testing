@@ -1,0 +1,9 @@
+{
+    "moodle-examtest_testing-questionchooser": {
+        "requires": [
+            "moodle-core-chooserdialogue",
+            "moodle-examtest_testing-util",
+            "querystring-parse"
+        ]
+    }
+}

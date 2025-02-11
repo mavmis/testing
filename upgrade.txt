@@ -1,0 +1,415 @@
+This file describes API changes in the examtest_testing code.
+
+=== 4.4 ===
+* A examtest_testing_structure_modified callback has been added for examtest_testing_ plugins, called from
+  grade_calculator::recompute_examtest_testing_sumgrades(). Plugins can implement this by creating a `examtest_testing_structure_modified`
+  class in their namespace with a static `callback` method, see examtest_testing_statistics as an example.
+* External functions returning question information, currently get_attempt_summary(), get_attempt_data() and get_attemp_review()
+  now return a new field called "stateclass". A machine-readable class name for the state that this question attempt is in,
+  as returned by question_usage_by_activity::get_question_state_class().
+* External function examtest_testing_external::get_attempt_summary() now returns a new field "totalunanswered", with the total number of
+  unanswered questions.
+* examtest_testing_settings::no_review_message now takes a new argument $attemptsubmittime for the time when the examtest_testing attempt was
+  submitted. It is strongly recommended that you always pass that.
+* In the renderer, related to rendering the review page, review_summary_table and filter_review_summary_table have been
+  replaced by review_attempt_summary and filter_review_attempt_summary. This is to support changing the $summarydata argument
+  the review_page() method to an instance of a new templateable class attempt_summary_information for displaying this.
+  The $summarydata argument of review_question_page has also been changed to an attempt_summary_information.
+* In the renderer, the view_table has been deprecated. Please use the list_of_attempts renderable instead.
+* There is a new function qbank_helper::get_version_information_for_questions_in_attempt to efficiently
+  check whether each question in an attempt is using the latest versions. This is used by re-grading,
+  replacing some old code there, and to update teacher previews automatically.
+* The following previously deprecated methods have been removed and can no longer be used:
+  - `get_slot_tags_for_slot_id`
+  - `examtest_testing_retrieve_tags_for_slot_ids`
+* examtest_testing override logic has been refactored and put in a new override_manager class.
+* examtest_testing override cache should now be accessed using the new override_cache class.
+* The examtest_testing_delete_overrides and examtest_testing_delete_all_overrides functions are now deprecated. Please instead use:
+  - override_manager::delete_override_by_id
+  - override_manager::delete_overrides
+  - override_manager::delete_all_overrides
+* There is a new renderable grade_out_of to help with display a nicely formatted "42.00 out of 100.00" with a few variants.
+* The examtest_testing now supports computing multiple total grades for each attempt. To support this there is a new database table
+  examtest_testing_grade_items and a new column examtest_testinggradeitemid in examtest_testing_slots. There are new methods in structure grade_calculator
+  and examtest_testing_attempt to support this, and the new grades are shown on review.php, view.php and in some of the examtest_testing reports.
+  Also, the external functions get_attempt_review and get_user_attempts return the information about the extra grades if applicable.
+
+=== 4.3 ===
+
+* The method get_questions() has a new parameter 'requirequestionfullyloaded' which can be used to instruct whether the
+  questions should be fully loaded or not.
+* the examtest_testing_settings and examtest_testing_attempt classes now always store the ->cm property as a cm_info class.
+  In the distant past it was always a stdClass, then at one point there was an undocumented change making
+  it sometimes a stdClass and sometimes a cm_info. Now it is consistently a cm_info. Type hints have been
+  updated to reflect this.
+* The parameter filtercondition in the web service examtest_testing_add_random_questions is now optional. This parameter is
+  only used when adding random questions from an existing category. It is not required when adding random questions from
+  a new category since it is not used in this case.
+
+=== 4.2 ===
+
+* For the three examtest_testing web services: examtest_testing_get_attempt_data, examtest_testing_get_attempt_summary and
+  examtest_testing_get_attempt_review, the ->number property of each question is now deprecated
+  (It had the wrong time and was documented wrongly.) In the future, please use the new property
+  ->questionnumber. Note, this question 'number' can include any string (e.g. 'Qs 1 & 2') so it is
+  important to applying htmlspecialchars, or equivalent, to the value if you are outputting to HTML.
+
+* The methods in the examtest_testing_settings class which return a URL now all return a moodle_url. Previously
+  some returns a moodle_url and others aa string.
+
+* 'firstslotid' value is not used in section_shuffle_updated event anymore.
+
+* The examtest_testing has a lot of old classes in lib.php files. These have now been moved into the classes folder,
+  and so are now in namespaces. Because of Moodle's class renaming support, your code should continue
+  working, but output deprecated warnings, so you probably want to update. This should mostly be
+  doable by adding use statements, and a search/replace.
+  - examtest_testing_display_options => examtest_testing\question\display_options
+  - qubaids_for_examtest_testing => examtest_testing\question\qubaids_for_examtest_testing
+  - qubaids_for_examtest_testing_user => examtest_testing\question\qubaids_for_examtest_testing_user - which is deprecated, because
+          it is almost the same as examtest_testing\question\qubaids_for_users_attempts.
+  - examtest_testing_admin_setting_browsersecurity => examtest_testing\admin\browser_security_setting
+  - examtest_testing_admin_setting_grademethod => examtest_testing\admin\grade_method_setting
+  - examtest_testing_admin_setting_overduehandling => examtest_testing\admin\overdue_handling_setting
+  - examtest_testing_admin_review_setting => examtest_testing\admin\review_setting
+  - examtest_testing_admin_setting_user_image => examtest_testing\admin\user_image_setting
+  - examtest_testing_admin_setting_browsersecurity => examtest_testing\admin\browser_security_setting
+  - examtest_testing_admin_setting_grademethod => examtest_testing\admin\grade_method_setting
+  - examtest_testing_admin_setting_overduehandling => examtest_testing\admin\overdue_handling_setting
+  - examtest_testing_admin_review_setting => examtest_testing\admin\review_setting
+  - examtest_testing_admin_setting_user_image => examtest_testing\admin\user_image_setting
+  - examtest_testing\adminpresets\adminpresets_examtest_testing_admin_setting_browsersecurity =>
+            examtest_testing\adminpresets\adminpresets_browser_security_setting
+  - examtest_testing\adminpresets/adminpresets_examtest_testing_admin_setting_grademethod =>
+            examtest_testing\adminpresets\adminpresets_grade_method_setting
+  - examtest_testing\adminpresets\adminpresets_examtest_testing_admin_setting_overduehandling =>
+            examtest_testing\adminpresets\adminpresets_overdue_handling_setting
+  - examtest_testing\adminpresets\adminpresets_examtest_testing_admin_review_setting =>
+            examtest_testing\adminpresets\adminpresets_review_setting
+  - examtest_testing\adminpresets\adminpresets_examtest_testing_admin_setting_user_image =>
+            examtest_testing\adminpresets\adminpresets_user_image_setting
+  - examtest_testing_default_report => examtest_testing\local\reports\report_base
+  - examtest_testing_attempts_report => examtest_testing\local\reports\attempts_report
+  - examtest_testing_attempts_report_form => examtest_testing\local\reports\attempts_report_options_form
+  - examtest_testing_attempts_report_options => examtest_testing\local\reports\attempts_report_options
+  - examtest_testing_attempts_report_table => examtest_testing\local\reports\attempts_report_table
+  - examtest_testing_access_manager => examtest_testing\access_manager
+  - examtest_testing_preflight_check_form => examtest_testing\form\preflight_check_form
+  - examtest_testing_override_form => examtest_testing\form\edit_override_form
+  - examtest_testing_access_rule_base => examtest_testing\local\access_rule_base
+  - examtest_testing_add_random_form => examtest_testing\form\add_random_form
+  - examtest_testing_links_to_other_attempts => examtest_testing\output\links_to_other_attempts
+  - examtest_testing_view_object => examtest_testing\output\view_page
+  - examtest_testing_renderer => examtest_testing\output\renderer
+  - examtest_testing_nav_question_button => examtest_testing\output\navigation_question_button
+  - examtest_testing_nav_section_heading => examtest_testing\output\navigation_section_heading
+  - examtest_testing_nav_panel_base => examtest_testing\output\navigation_panel_base
+  - examtest_testing_attempt_nav_panel => examtest_testing\output\navigation_panel_attempt
+  - examtest_testing_review_nav_panel => examtest_testing\output\navigation_panel_review
+  - examtest_testing_attempt => examtest_testing\examtest_testing_attempt
+  - examtest_testing => examtest_testing\examtest_testing_settings
+  - examaccess_seb\examtest_testing_settings => examaccess_seb\seb_examtest_testing_settings
+  - examaccess_seb\access_manager => examaccess_seb\seb_access_manager
+
+* The following classes have been deprecated:
+  - examtest_testing_overdue_attempt_updater - merged into examtest_testing\task\update_overdue_attempts
+  - moodle_examtest_testing_exception - just use normal moodle_exception
+
+* As part of the clean-up, the following files are no longer required, and if you try to
+  include them, you will get a debugging notices telling you not to:
+  - mod/exam/test/testing/report/attemptsreport.php
+  - mod/exam/test/testing/report/attemptsreport_form.php
+  - mod/exam/test/testing/report/attemptsreport_options.php
+  - mod/exam/test/testing/report/attemptsreport_table.php
+  - mod/exam/test/testing/report/default.php
+  - mod/exam/test/testing/accessmanager.php
+  - mod/exam/test/testing/accessmanager_form.php
+  - mod/exam/test/testing/cronlib.php
+  - mod/exam/test/testing/override_form.php
+  - mod/exam/test/testing/accessrule/accessrulebase.php
+  - mod/exam/test/testing/renderer.php - actually, no debugging ouput for this one because of how renderer factories work.
+  - mod/exam/test/testing/attemptlib.php
+
+* Various functions related to calculating grades have moved into a new class examtest_testing\grade_calculator.
+  You get that using $examtest_testingobj->get_grade_calculator(), then the following old functions have become these new methods.
+  - examtest_testing_update_sumgrades -> recompute_examtest_testing_sumgrades
+  - examtest_testing_update_all_attempt_sumgrades -> recompute_all_attempt_sumgrades
+  - examtest_testing_update_all_final_grades -> recompute_all_final_grades
+  - examtest_testing_set_grade -> update_examtest_testing_maximum_grade
+  - examtest_testing_save_best_grade -> recompute_final_grade
+  - examtest_testing_calculate_best_grade -> [no public direct replacement]
+  - examtest_testing_calculate_best_attempt - [no replacement. It was not used.]
+
+* Final deprecation (complete removal) of the following functions which were deprecated long ago:
+  - examtest_testing_groups_member_added_handler - deprecated since 2.6
+  - examtest_testing_groups_member_removed_handler - deprecated since 2.6
+  - examtest_testing_groups_group_deleted_handler - deprecated since 2.6
+  - examtest_testing_groups_members_removed_handler - deprecated since 2.6
+  - The method examtest_testing_settings::confirm_start_attempt_message - deprecated in Moodle 3.1
+  - The field view_page::$startattemptwarning - deprecated in Moodle 3.1
+  - attempts_report::load_relevant_students - deprecated since 3.2
+  - examtest_testing_statistics_graph_get_new_colour - deprecated since 3.2
+  - The file mod/exam/test/testing/report/overview/overviewgraph.php - deprecated since 3.2
+  - The file mod/exam/test/testing/report/statistics/statistics_graph.php - deprecated since 3.2
+  - examtest_testing_print_overview - deprecated since 3.3
+
+* For properties that were previously only declared dynamically, a few classes now include property declarations to support PHP 8.2.
+  The affected classes are:
+   - restore_examtest_testing_activity_structure_step
+   - attempts_report_table
+   - attempts_report
+   - examreport_overview_report (Removing $hasgroupstudents, because the parent attempts_report class has the same variable.)
+
+=== 4.1 ===
+
+* examtest_testing_has_question_use is now deprecated. Use examtest_testing\structure::has_use_capability istead.
+
+
+=== 4.0.3, 4.1 ===
+
+* If a examtest_testing is sequential the external functions examtest_testing_external::get_attempt_data, examtest_testing_external::get_attempt_summary will not return any data
+related to out of sequence question except while reviewing the examtest_testing (MDL-75210).
+
+=== 4.0.2, 4.1 ===
+
+* No external code should be calling examreport_overview_report::regrade_attempt because it is an
+  internal method of the examreport_overview plugin. But if you are incorrectly using it, be aware
+  that the API changed slightly. It now returns an array listing any questions which could
+  not be regraded.
+* New method called get_number_of_unanswered_questions() has been added to mod/exam/test/testing/attemptlib.php
+  to get the total number of unanswered questions in the current attempt.
+
+=== 4.0 ===
+
+* The following API methods have a new parameter, $studentisonline, to define whether the student is currently interacting:
+  - process_finish() in mod/exam/test/testing/attemptlib.php
+  - examtest_testing_send_confirmation() in mod/exam/test/testing/locallib.php
+  - examtest_testing_send_notification_messages() in mod/exam/test/testing/locallib.php
+* The completionpass criteria has been moved to core as 'completionpassgrade'. Refer to completion/upgrade.txt for
+  further information.
+* New argument examtest_testinghasquestions has been added to public methods: view_information in mod/exam/test/testing/renderer.php.
+* The function no_questions_message() in class examtest_testing_renderer is deprecated. There is no replacement.
+* Related to the Moodle 4.0 question bank changes, the examtest_testing_slots database table.
+  The fields removed are now manage by new core_question tables:
+  - question_references -> Records where a specific question is used.
+  - question_set_references -> Records where groups of questions are used (e.g. random questions).
+* The examtest_testing_slots_tags database table has been removed entirely, as has the get_slot_tags_for_slot_id() method
+  from mod/exam/test/testing/classes/structure.php and the the locallib.php functions examtest_testing_retrieve_slot_tags and
+  examtest_testing_retrieve_slot_tag_ids. This information is now stored in question_set_references
+  and can be accessed in the results of qbank_helper::get_question_structure.
+
+
+=== 3.11 ===
+
+* External function examtest_testing_external::get_user_best_grade now returns and additional optional field:
+  - gradetopass: The grade to pass the examtest_testing (if set)
+
+
+=== 3.10.1 ===
+
+* External functions examtest_testing_external::get_attempt_data, examtest_testing_external::get_attempt_summary
+  and examtest_testing_external::get_attempt_review now return a new additional optional field:
+   - settings: Containing the question definition settings for displaying the question in an external system.
+
+=== 3.10 ===
+
+* External functions examtest_testing_external::get_attempt_data, examtest_testing_external::get_attempt_summary
+  and examtest_testing_external::get_attempt_review now return a new additional optional field:
+   - responsefileareas: Containing the user responses to questions file area names including files.
+
+=== 3.7 ===
+
+* examtest_testing_cron() has been removed. Sub-plugins should implemented scheduled tasks, however legacy cron in subplugins are
+  supported.
+
+=== 3.6 ===
+
+* The following renamed classes have been completely removed:
+  - examtest_testing_question_bank_view (now: examtest_testing\question\bank\custom_view)
+  - question_bank_add_to_examtest_testing_action_column (now: examtest_testing\question\bank\add_action_column)
+  - question_bank_question_name_text_column (now: examtest_testing\question\bank\question_name_text_column)
+
+=== 3.5 ===
+* Removed questionbank.ajax.php. Please use the examtest_testing_question_bank fragment instead.
+* Adding "random" questions to a examtest_testing via examtest_testing_add_examtest_testing_question() has been deprecated. Please use examtest_testing_add_random_questions().
+
+=== 3.3.2 ===
+
+* examtest_testing_refresh_events() Now takes two additional parameters to refine the update to a specific instance. This function
+  now optionally takes the module instance object or ID, and the course module object or ID. Please try to send the full
+  objects instead of the ids to save DB calls.
+
+=== 3.2 ===
+
+* External functions examtest_testing_external::get_attempt_data, examtest_testing_external::get_attempt_summary
+  and examtest_testing_external::get_attempt_review now return additional optional fields:
+   - blockedbyprevious: Whether a question is blocked by the previous question.
+
+=== 3.1 ===
+
+* examtest_testing_attempt::question_print_comment_fields() has been removed. It was broken
+  since at least Moodle 2.0.
+
+* examtest_testing::confirm_start_attempt_message and examtest_testing_view_object::$startattemptwarning
+  have been deprecated. This functionality is now entirely handled within the
+  examtest_testing access rule plugins.
+
+* The third argument to examtest_testing_renderer::start_attempt_button has been changed
+  from a warning string to a examtest_testing_preflight_check_form.
+
+* examtest_testing_renderer::review_next_navigation has a new optional argument. If you
+  have overridden that method, consider updating your code to match.
+
+* examtest_testing\output\edit_renderer::start_section_list now takes $structure as an
+  argument. If you have overridden this method (it's hard to believe anyone ever
+  would) you will need to update your renderer.
+
+* Several methods relating to preview links/buttons/urls have a new optional
+  argument to make the preview be of a particular variant.
+
+
+=== 2.9 ===
+
+* There have been changes in classes/output/edit_renderer.php for MDL-40990.
+  + Some methods use to take $structure & $question as the first two arguments.
+    They now take $structure & $slot number. If you need $question, you can get
+    it using $question = $structure->get_question_in_slot($slot);
+  + Some methods used to take $examtest_testing & $question. They now take $structure & $slot
+    number. You can get $question as above. $examtest_testing is $structure->get_examtest_testing().
+  + initialise_editing_javascript has had some redundant arguments removed.
+  Hopefully, with these changes, we will have less need to make other changes in future.
+
+* Due to MDL-40992, you should be aware that extra slots can get added to an attempt.
+  You may get slot numbers beyone the end of the original examtest_testing layout, and you
+  may want to call $attemptobj->get_original_slot to find where the question
+  originally came from.
+
+* You now need to pass an instance of the examtest_testing_renderer if you call
+  $attemptobj->render_question or $attemptobj->render_question_at_step.
+
+* The array values in examtest_testing_links_to_other_attempts may now be either a moodle_url,
+  or renderable (or null). Previously they could only be a moodle_url or null.
+
+* The contents of the navigation block is now not just examtest_testing_nav_question_button-s.
+  It can also contain examtest_testing_nav_section_heading-s. If you have overridden
+  examtest_testing_renderer::navigation_panel, then you may need to account for this.
+  This change also has implications for the Edit examtest_testing page.
+
+
+=== 2.8 ===
+
+* Classes that were defined in various lib files have been moved to the classes
+  folder to take advantage of auto-loading. This has involved renaming them.
+  see the list in mod/exam/test/testing/db/renamedclasses.php.
+
+* The examtest_testing no longer handles its own \examtest_testing\event\attempt_becameoverdue event,
+  and so the event handler function examtest_testing_attempt_overdue_handler has been deleted.
+  Also, the internal function examtest_testing_send_overdue_message has add the arguments
+  changed. It now takes the $attemptobj object, not separate stdClass objects.
+
+* Major changes to the Edit examtest_testing page.
+
+  The goal of this work was to increase usability, and also clean up the page
+  enough that it will be possible to add new features in future.
+
+  Display of mod/exam/test/testing/edit.php is now entirely generated by
+  examtest_testing\output\edit_renderer. This uses a helper class examtest_testing\structure
+  to provide details of the structure of the examtest_testing, and examtest_testing\repaginate to
+  alter that structure. (Actually, there are still some modification methods on
+  examtest_testing\structure. Expect that to be cleaned up in future.)
+
+  The new code uses much more ajax, and there are new scripts mod/exam/test/testing/edit_rest.php
+  and mod/exam/test/testing/repaginate.php to handle this. (Again, don't be surprised if those
+  two scripts get merged in future.) Also questionbank.ajax.php (which may, in
+  future, be made more generic, and moved into the core question bank code.)
+
+  As a result of this, mod/exam/test/testing/editlib.php has gone. (A few remaining functions
+  were moved to locallib.php.)
+
+  Here is a list of all the old functions or classes that have changed.
+  If you used any of these in custom code, you will need to update your code.
+  (Note that many of these functions should have been considered private internals
+  of the examtest_testing module, and you should not have been using them!)
+
+  From editlib.php:
+      examtest_testing_remove_slot
+      examtest_testing_delete_empty_page
+      examtest_testing_add_page_break_after_slot    - Use methods of structure or repaginate
+      examtest_testing_update_slot_maxmark          - classes instead.
+      _examtest_testing_move_question
+      examtest_testing_move_question_up
+      examtest_testing_move_question_down
+
+      examtest_testing_print_question_list
+      examtest_testing_print_pagecontrols
+      examtest_testing_print_singlequestion         - Use methods of edit_renderer instead.
+      examtest_testing_print_randomquestion
+      examtest_testing_print_singlequestion_reordertool
+      examtest_testing_print_randomquestion_reordertool
+      print_random_option_icon
+      examtest_testing_print_grading_form
+      examtest_testing_print_status_bar
+
+  Moved from editlib.php to locallib.php:
+      examtest_testing_question_tostring - now always returns a string (the only option used).
+                               The $return argument has gone.
+
+  Old editing JavaScript (e.g. mod/exam/test/testing/edit.js) is gone. Replaced with YUI modules.
+
+
+=== 2.7.1 ===
+
+* The function examtest_testing_fire_attempt_started_event has been removed. This function
+  should not have been used outside the examtest_testing, but if you were using it, you should
+  trigger the event outside this function. Note that the appropriate start event is
+  fired automatically by the examtest_testing_attempt_save_started function.
+
+
+=== 2.7 ===
+
+* The old examtest_testing.questions database column (comma-separated list of question ids)
+  is gone, and instead the examtest_testing_question_instances table has been renamed to
+  to examtest_testing_slots. Some of the columns of that table have been renamed to match
+  the coding guidelines. Specifically:
+      examtest_testing     -> examtest_testingid
+      question -> questionid
+      grade    -> maxmark
+  also there are two new columns:
+      slot     -  numbers the questions in the examtest_testing in order, as on the edit examtest_testing page.
+      page     -  new way to determine which question is on which page.
+  naturally, other parts of the code and APIs have been updated to reflect that
+  change.
+
+* The following functions, which were part of the internal workings of the examtest_testing,
+  have been removed.
+      examtest_testing_get_slot_for_question
+      examtest_testing_number_of_questions_in_examtest_testing
+      examtest_testing_repaginate               (there is now a examtest_testing_repaginate_questions with a different API).
+      examtest_testing_add_page_break_at        (see examtest_testing_add_page_break_after_slot)
+      examtest_testing_add_page_break_after     (see examtest_testing_add_page_break_after_slot)
+      examtest_testing_number_of_pages
+      examtest_testing_remove_question          (see examtest_testing_remove_slot)
+      examtest_testing_update_question_instance (see examtest_testing_update_slot_maxmark)
+
+* The following internal functions have had their API changed.
+      examtest_testing_delete_empty_page: has had its arguments changed to $examtest_testing and $pagenumber.
+      examtest_testing_has_question_use: now takes $examtest_testing and $slot, not $questionid.
+
+
+=== 2.6 ===
+
+* As part of improving the page usability and accessibility, we updated the
+  heading levels for examtest_testing module so it has a proper nesting. (MDL-41615)
+
+* examtest_testing_renderer::view_best_score has been removed. (It did not do what the
+  name suggested anyway.)
+
+
+=== 2.4 ===
+
+* examtest_testing_renderer::finish_review_link now requires $attemptobj to be passed in
+  instead of a moodle_url.
+
+
+=== Earlier changes ===
+
+* Were not documented in this way. Sorry.

@@ -1,0 +1,8 @@
+{
+    "moodle-examtest_testing-examtest_testingbase": {
+        "requires": [
+            "base",
+            "node"
+        ]
+    }
+}

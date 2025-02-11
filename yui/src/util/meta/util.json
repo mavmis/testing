@@ -1,0 +1,26 @@
+{
+  "moodle-examtest_testing-util": {
+    "requires": [
+        "node", "moodle-core-actionmenu"
+    ],
+    "use": [
+        "moodle-examtest_testing-util-base"
+    ],
+    "submodules": {
+        "moodle-examtest_testing-util-base": {
+        },
+        "moodle-examtest_testing-util-slot": {
+            "requires": [
+                "node",
+                "moodle-examtest_testing-util-base"
+            ]
+        },
+        "moodle-examtest_testing-util-page": {
+            "requires": [
+                "node",
+                "moodle-examtest_testing-util-base"
+            ]
+        }
+    }
+  }
+}

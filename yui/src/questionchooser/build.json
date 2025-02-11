@@ -1,0 +1,10 @@
+{
+    "name": "moodle-examtest_testing-questionchooser",
+    "builds": {
+        "moodle-examtest_testing-questionchooser": {
+            "jsfiles": [
+                "questionchooser.js"
+            ]
+        }
+    }
+}

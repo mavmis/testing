@@ -1,0 +1,12 @@
+{
+    "name": "moodle-examtest_testing-toolboxes",
+    "builds": {
+        "moodle-examtest_testing-toolboxes": {
+            "jsfiles": [
+                "toolbox.js",
+                "resource.js",
+                "section.js"
+            ]
+        }
+    }
+}

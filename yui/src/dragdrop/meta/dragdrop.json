@@ -1,0 +1,19 @@
+{
+    "moodle-examtest_testing-dragdrop": {
+        "requires": [
+            "base",
+            "node",
+            "io",
+            "dom",
+            "dd",
+            "dd-scroll",
+            "moodle-core-dragdrop",
+            "moodle-core-notification",
+            "moodle-examtest_testing-examtest_testingbase",
+            "moodle-examtest_testing-util-base",
+            "moodle-examtest_testing-util-page",
+            "moodle-examtest_testing-util-slot",
+            "moodle-course-util"
+        ]
+    }
+}

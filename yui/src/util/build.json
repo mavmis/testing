@@ -1,0 +1,21 @@
+{
+  "name": "moodle-examtest_testing-util",
+  "builds": {
+    "moodle-examtest_testing-util-base": {
+      "jsfiles": [
+        "base.js"
+      ]
+    },
+    "moodle-examtest_testing-util-slot": {
+      "jsfiles": [
+        "slot.js"
+      ]
+    }
+    ,
+    "moodle-examtest_testing-util-page": {
+      "jsfiles": [
+        "page.js"
+      ]
+    }
+  }
+}

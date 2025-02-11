@@ -1,0 +1,10 @@
+{
+    "name": "moodle-examtest_testing-examtest_testingbase",
+    "builds": {
+        "moodle-examtest_testing-examtest_testingbase": {
+            "jsfiles": [
+                "examtest_testingbase.js"
+            ]
+        }
+    }
+}

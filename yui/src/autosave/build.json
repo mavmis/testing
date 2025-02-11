@@ -1,0 +1,10 @@
+{
+    "name": "moodle-examtest_testing-autosave",
+    "builds": {
+        "moodle-examtest_testing-autosave": {
+            "jsfiles": [
+                "autosave.js"
+            ]
+        }
+    }
+}

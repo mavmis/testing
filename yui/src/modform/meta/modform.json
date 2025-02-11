@@ -1,0 +1,9 @@
+{
+    "moodle-examtest_testing-modform": {
+        "requires": [
+            "base",
+            "node",
+            "event"
+        ]
+    }
+}

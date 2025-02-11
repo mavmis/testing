@@ -1,0 +1,12 @@
+{
+    "name": "moodle-examtest_testing-dragdrop",
+    "builds": {
+        "moodle-examtest_testing-dragdrop": {
+            "jsfiles": [
+                "dragdrop.js",
+                "section.js",
+                "resource.js"
+            ]
+        }
+    }
+}

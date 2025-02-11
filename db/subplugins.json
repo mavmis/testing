@@ -1,0 +1,6 @@
+{
+    "plugintypes": {
+        "examtest_testing": "mod\/examtest_testing\/report",
+        "examtest_testingaccess": "mod\/examtest_testing\/accessrule"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "moodle-examtest_testing-modform",
+    "builds": {
+        "moodle-examtest_testing-modform": {
+            "jsfiles": [
+                "modform.js"
+            ]
+        }
+    }
+}
