@@ -1,0 +1,423 @@
+.path-mod-exam .tickets-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.path-mod-exam .generaltable.withborder {
+    border: 1px solid #ddd;
+    border-collapse: collapse;
+
+}
+
+.path-mod-exam .generaltable.withborder th,
+.path-mod-exam .generaltable.withborder td {
+    padding: .75rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+.path-mod-exam .generaltable .c0 {
+    width: 20%;
+    border-right: 1px solid #ddd;
+    font-weight: bold;
+
+}
+
+.path-mod-exam .generaltable_header {
+    padding-top: 2rem;
+}
+
+.path-mod-exam .no-tickets-message {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-top: 20px;
+}
+
+.path-mod-exam .no-tickets-message p {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* User selector */
+
+.path-mod-exam [data-region="user-info"] em.nowrap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.path-mod-exam [data-region="user-info"] em {
+    display: block;
+    font-style: normal;
+}
+
+.path-mod-exam [data-region="user-info"] .img-rounded {
+    height: 60px;
+}
+
+.path-mod-exam [data-region="user-info"] .img-rounded {
+    margin-top: 0;
+}
+
+.path-mod-exam [data-region="user-info"] .img-rounded {
+    display: block;
+    float: left;
+    margin-top: -3px;
+    margin-right: 10px;
+}
+
+.path-mod-exam [data-region="grading-navigation-panel"] .row {
+    padding: 10px 10px 0 10px;
+}
+
+.path-mod-exam [data-region="user-selector"] .alignment {
+    float: right;
+    width: 320px;
+    text-align: center;
+    margin-top: 7px;
+}
+
+.path-mod-exam [data-region="user-selector"] [data-action="previous-user"], .path-mod-exam [data-region="user-selector"] [data-action="next-user"] {
+    font-size: 26px;
+}
+
+.path-mod-exam [data-region="configure-filters"] {
+    text-align: left;
+    width: 480px;
+    background-color: #fff;
+    background-clip: padding-box;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
+    border-radius: 6px;
+    position: absolute;
+    margin-top: 28px;
+    margin-left: -452px;
+    padding: 10px 0;
+    z-index: 1;
+}
+
+.path-mod-exam [data-region="user-selector"] .form-autocomplete-suggestions {
+    text-align: left;
+    margin-left: 48px;
+}
+
+.path-mod-exam [data-region="grade-panel"].fullwidth {
+    left: 0;
+    width: 100%;
+    overflow: auto;
+}
+
+.path-mod-exam [data-region="grade-panel"] {
+    padding-top: 1rem;
+}
+
+.path-mod-exam [data-region="grade-panel"] {
+    position: absolute;
+    top: 85px;
+    bottom: 1px;
+    right: 0;
+    left: 70%;
+    width: 30%;
+    overflow: auto;
+    box-sizing: border-box;
+    background-color: #f5f5f5;
+    -webkit-transition: width 0.5s, right 0.5s, left 0.5s;
+    -moz-transition: width 0.5s, right 0.5s, left 0.5s;
+    transition: width 0.5s, right 0.5s, left 0.5s;
+}
+
+.path-mod-exam [data-region="review-panel"].collapsed + [data-region="grade-panel"]
+[data-region="grade"], .path-mod-exam [data-region="grade-panel"].fullwidth [data-region="grade"] {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.path-mod-exam #cancelbutton {
+    color: #ffffff !important;
+    background-color: #e53935 !important;
+    text-decoration: none !important;
+}
+
+.path-mod-exam .grader_footer {
+    justify-content: center;
+}
+.path-mod-exam .latesubmission {
+    color: #000;
+    background-color: #efcfcf;
+}
+.path-mod-exam .ontimesubmission {
+    color: #000;
+    background-color: #cfefcf;
+}
+/* */
+.path-mod-exam .question-type{
+    margin: 0;
+}
+.path-mod-exam .block--text {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #555;
+    overflow: scroll;
+}
+.path-mod-exam .question-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    flex-wrap: nowrap;
+    flex-direction: row;
+}
+.path-mod-exam .no-tickets {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-top: 20px;
+}
+.path-mod-exam .no-tickets p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.path-mod-exam .exam-answer-preview {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    vertical-align: middle;
+}
+.path-mod-exam .exam_comment_area_cell{
+    width: 250px;
+}
+.path-mod-exam .submissionstatussubmitted{
+    background-color: #cfefcf;;
+}
+.path-mod-exam .submissiongraded {
+    background-color: #cfefcf;
+}
+.path-mod-exam .submissionnoanswer{
+    background-color: #efefef;
+}
+.path-mod-exam .submissionstaturessubmitted{
+    background-color: #f1eeca;
+}
+.path-mod-exam {
+    .ticket-article {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    /* Заголовки */
+    .ticket-head {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #4a90e2;
+        padding-bottom: 6px;
+        color: #2c3e50;
+    }
+
+    /* Списки вопросов и пользователей */
+    .question-list,
+    .user-list,
+    .old-question-list,
+    .course-user-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        min-height: 300px;
+        max-height: 600px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+    }
+
+    /* Элемент вопроса */
+    .question-in-list,
+    .user-in-list {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        margin-bottom: 6px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        cursor: default;
+        transition: background-color 0.3s ease;
+    }
+
+    .question-in-list:hover,
+    .user-in-list:hover {
+        background-color: #e6f0ff;
+    }
+
+    /* Скрытые ID */
+    .hidden {
+        display: none;
+    }
+
+    /* Название вопроса / пользователя - фиксированная ширина */
+    .question-in-list--name,
+    .user-in-list--name {
+        flex: 0 0 100px;
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    /* Описание вопроса с обрезкой текста */
+    .question-in-list--description {
+        flex: 1;
+        white-space: nowrap; /* Запрет переноса */
+        overflow: hidden; /* Скрыть переполнение */
+        text-overflow: ellipsis; /* Многоточие в конце */
+        color: #555;
+        font-style: italic;
+    }
+
+    /* Сообщения "Нет вопросов/пользователей" */
+    .no-question--text,
+    .no-user--text {
+        display: block;
+        padding: 10px;
+        color: #999;
+        font-style: italic;
+        text-align: center;
+    }
+
+    /* Кнопки */
+    #setting-buttons {
+        margin: 15px 0;
+        display: flex;
+        gap: 12px;
+    }
+
+    #setting-buttons button {
+        padding: 8px 18px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 5px;
+        background-color: #4a90e2;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+    }
+
+    #setting-buttons button:hover {
+        background-color: #357abd;
+    }
+
+    /* Кнопка "Назад" */
+    .back_btn {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 10px 22px;
+        background-color: #7f8c8d;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+
+    .back_btn:hover {
+        background-color: #636e72;
+    }
+
+    /* Панель пользователей */
+    .user-panel {
+        text-align: center;
+        font-size: 1.6rem;
+        margin: 30px 0 10px;
+        color: #2c3e50;
+    }
+
+    .question-in-list,
+    .user-in-list {
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .question-in-list.selected,
+    .user-in-list.selected {
+        background: #e6f0ff;
+        transform: scale(1.03);
+        box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
+    }
+
+    .question-in-list:hover,
+    .user-in-list:hover {
+        background: #f0f7ff;
+        transform: scale(1.015);
+        transition: background 0.25s, transform 0.2s;
+    }
+
+    #setting-buttons button,
+    .back_btn {
+        transition: background 0.25s, box-shadow 0.2s, transform 0.1s;
+    }
+
+    #setting-buttons button:hover,
+    .back_btn:hover {
+        background: #357abd;
+        box-shadow: 0 4px 16px rgba(74, 144, 226, 0.18);
+        transform: translateY(-2px) scale(1.04);
+    }
+
+    #setting-buttons button:active,
+    .back_btn:active {
+        background: #285180;
+        transform: scale(0.98);
+    }
+
+    .no-question,
+    .no-user {
+        opacity: 0;
+        animation: fadein 0.7s forwards;
+    }
+
+    .question-in-list,
+    .user-in-list {
+        cursor: pointer;
+    }
+
+    @keyframes fadein {
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 480px) {
+        .question-in-list--name,
+        .user-in-list--name {
+            flex: 0 0 80px;
+            font-size: 0.9rem;
+        }
+
+        #setting-buttons {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #setting-buttons button {
+            width: 100%;
+        }
+    }
+}
+/*.path-mod-exam [data-groupname="exam_ticket"] [data-fieldtype="group"]{*/
+/*}*/

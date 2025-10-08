@@ -1,0 +1,41 @@
+<div>
+    <article class="ticket-article">
+        <section class="ticket-block" id="current-ticket">
+            <h3 class="ticket-head">Пользователи в билете</h3>
+            <ul class="user-list">
+                {{#user_in_ticket}}
+                <li class="user-in-list">
+                    <span class="user-in-list--id hidden">{{id}}</span>
+                    <span class="user-in-list--name">{{name}}</span>
+                </li>
+                {{/user_in_ticket}}
+                {{^user_in_ticket}}
+                <li class="no-user">
+                    <span class="no-user--text">Нет пользователей.</span>
+                </li>
+                {{/user_in_ticket}}
+
+            </ul>
+        </section>
+        <section class="user-buttons" id="setting-buttons">
+            <button type="button" id="add-user-btn">Добавить</button>
+            <button type="button" id="remove-user-btn">Убрать</button>
+        </section>
+        <section class="ticket-block" id="new-tickets">
+            <h3 class="ticket-head">Пользователи на курсе</h3>
+            <ul class="course-user-list">
+                {{#user_in_course}}
+                <li class="user-in-list">
+                    <span class="user-in-list--id hidden">{{id}}</span>
+                    <span class="user-in-list--name">{{name}}</span>
+                </li>
+                {{/user_in_course}}
+                {{^user_in_course}}
+                <li class="no-user">
+                    <span class="no-user--text">Нет пользователей</span>
+                </li>
+                {{/user_in_course}}
+            </ul>
+        </section>
+    </article>
+</div>

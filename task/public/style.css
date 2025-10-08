@@ -1,0 +1,525 @@
+.help-usr {
+    width: 40px;
+}
+
+.grade-box {
+    width: 1060px;
+}
+
+.value {
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info {
+    display: flex;
+    gap: 12px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    gap: 12px;
+    color: #333;
+}
+
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+.value {
+    color: #000;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.buttons button:first-child {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+.grade-form {
+    display: flex;
+    gap: 13px;
+    align-items: stretch;
+    align-content: flex-start;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.c-button {
+    min-width: 100px;
+    font-family: inherit;
+    appearance: none;
+    border: 0;
+    border-radius: 5px;
+    background: #bec2d8;
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.c-button:hover {
+    background: #1d49aa;
+}
+
+.c-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px #cbd6ee;
+}
+
+.label {
+    margin: 0;
+}
+
+.back_btn {
+    background: #f32424;
+}
+
+.grade-box {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px auto;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.box {
+    width: 1060px;
+}
+
+.block-answer {
+    display: flex;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.tickets-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Расстояние между билетами */
+}
+
+.ticket-box {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Сетка с 3 колонками */
+    gap: 10px; /* Расстояние между колонками */
+    align-items: start;
+}
+
+.ticket-box--count,
+.ticket-box--users {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.ticket-questions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ticket-questions--id {
+    font-size: 14px;
+    color: #333;
+}
+
+.ticket-users {
+    padding-left: 10px;
+}
+
+.ticket-settings {
+    text-align: right;
+}
+
+.ticket-settings--delete {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ticket-settings--delete:hover {
+    background-color: #c9302c;
+}
+
+.no-tickets-message {
+    text-align: center;
+    color: #888;
+    font-size: 16px;
+}
+
+.block-answer--action {
+    margin-bottom: 17px;
+}
+
+.ticket-box.box {
+    background: #6a595921;
+    border-radius: 10px;
+    padding: 13px 15px 10px 30px;
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-areas:
+        "ticket ticket setting"
+        "ticket ticket setting"
+        "user user setting"
+        "user user setting";
+    grid-template-columns: 2fr 2fr 1fr;
+    gap: 10px;
+}
+
+.ticket-box-names {
+    grid-area: ticket;
+    padding-left: 10px;
+    border-left: 2px solid #617c8efa;
+}
+
+.ticket-users {
+    grid-area: user;
+    border-left: 2px solid #617c8efa;
+}
+
+.ticket-settings {
+    grid-area: setting;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-content: stretch;
+    justify-content: center;
+}
+
+.ticket-settings--setting {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.setting {
+    margin: 10px;
+}
+
+.ticket-settings--view {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #000000a1;
+}
+.ticket-settings--move {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #000000a1;
+    color: white;
+}
+
+/*.container--important {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    justify-content: center;*/
+/*    align-items: flex-start;*/
+/*    background: #d2f2d2;*/
+/*    padding: 10px;*/
+/*    margin: 10px;*/
+/*    border: solid 2px #141515;*/
+/*    border-radius: 10px;*/
+/*}*/
+/*.container--no-important{*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    justify-content: center;*/
+/*    align-items: flex-start;*/
+/*    background: #f2d9d2;*/
+/*    padding: 10px;*/
+/*    margin: 10px;*/
+/*    border: solid 2px #141515;*/
+/*    border-radius: 10px;*/
+/*}*/
+
+
+.question {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    margin: 20px;
+}
+
+h1 {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+}
+
+.question--name--head h1 {
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.question--name--block .name--block--text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Стили для текста описания */
+.question--block--text {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.block--text {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #555;
+    overflow: scroll;
+}
+
+/* Стили для контейнера с важным вопросом */
+.container--important {
+    background-color: #f9f9f9;
+    border-left: 5px solid #2ecc71;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container--important .question--name--block {
+    background-color: #eafaf2;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+/* Стили для контейнера с неважным вопросом */
+.container--no-important {
+    background-color: #f1f1f1;
+    border-left: 5px solid #ffcc00;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container--no-important .question--name--block {
+    background-color: #fffcf0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Дополнительные стили для улучшения визуала */
+.question--name {
+    margin-bottom: 15px;
+}
+
+.question--block {
+    margin-top: 20px;
+}
+
+.name--block--text {
+    margin: 0;
+    padding-left: 10px;
+}
+
+.container--important {
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+    grid-template-areas:
+        "n n n n"
+        "d d d s"
+        "d d d s";
+}
+
+.container--no-important {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+    grid-template-areas:
+        "n n n n"
+        "d d d s"
+        "d d d s";
+}
+
+.question--name {
+    grid-area: n;
+}
+
+.question--block {
+    grid-area: d;
+}
+
+.setting {
+    grid-area: s;
+}
+
+/* Стили для блока с кнопками */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Стили для кнопок */
+.c-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    color: white;
+    background-color: #3498db;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Стили для кнопки при наведении */
+.c-button:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+/* Стили для кнопки при активном нажатии */
+.c-button:active {
+    background-color: #1c6ea4;
+}
+
+/* Стили для кнопки при отключении */
+.c-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.input.c-button {
+    width: 100%;
+}
+
+.buttons {
+    margin-top: 10px;
+}
+
+.c-button {
+    width: 100%;
+}
+
+.c-button-view {
+    background: #44405a;
+}
+
+.c-button-delete {
+    background: #b17d87;
+}
+
+.c-button-setting {
+    background: #f064fa;
+}
+
+.ticket-settings--view {
+    color: white;
+}
+
+.tickets-container--important .ticket-box {
+    background-color: #f9f9f9;
+    border-left: 5px solid #2ecc71;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tickets-container--no-important .ticket-box {
+    background-color: #f1f1f1;
+    border-left: 5px solid #ffcc00;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.no-tickets {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-top: 20px;
+}
+.no-tickets p {
+    margin: 0;
+    font-weight: bold;
+}
+/*.ticket-settings--move {*/
+/*    margin: 0;*/
+/*}*/
+
+/*.ticket-settings--view {*/
+/*    margin: 0;*/
+/*}*/
+
+/*.ticket-settings--setting {*/
+/*    margin: 0;*/
+/*}*/
+
+/*.ticket-settings--delete {*/
+/*    margin: 0;*/
+/*}*/
+.selected {
+    background: #cce5ff;
+    border-color: #007bff;
+}
+.no-question {
+    text-align: center;
+    color: #888;
+    font-size: 16px;
+    font-weight: bolder;
+    padding: 10px;
+    border: 1px solid;
+    border-radius: 5px;
+}
+.user-panel{
+    text-align: center;
+    font-size: 30px;
+    border-bottom: 1px solid #4c4343;
+    border-radius: 1px;
+    padding: 10px 0px;
+}

@@ -1,0 +1,113 @@
+<div class="ticket">
+{{#important}}
+<div class="tickets-container--important">
+    <div class="ticket-box box">
+        <div class="ticket-grid">
+            <!-- Вывод номера билета -->
+            <div class="ticket-box-names">
+                <h3 class="ticket-box--count">Билет #{{ticket_number}}</h3>
+                <ul class="ticket-questions">
+                    <!-- Вывод вопросов билета -->
+                    {{#ticket}}
+                    <li class="ticket-questions--id">Question ID: {{.}}</li>
+                    {{/ticket}}
+                </ul>
+            </div>
+            <!-- Пользователи билета -->
+            <div class="ticket-users">
+                <h3 class="ticket-box--users">Пользователи</h3>
+                {{#userid}}
+                <p>User ID: {{userid}}</p>
+                {{/userid}}
+                {{^userid}}
+                <p class="no-users">Билет пустой</p>
+                {{/userid}}
+            </div>
+            <!-- Настройки билета -->
+            <div class="ticket-settings">
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--delete-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="delete_ticket" />
+                    <button class="ticket-settings--delete setting">Удалить</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--edit-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="setting_ticket" />
+                    <button class="ticket-settings--setting setting">Редактировать</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--view-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="view_ticket" />
+                    <button class="ticket-settings--view setting">Посмотреть</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--view-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="move_out_module" />
+                    <button class="ticket-settings--move setting">Убрать из модуля</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{/important}}
+
+{{^important}}
+<div class="tickets-container--no-important">
+    <div class="ticket-box box">
+        <div class="ticket-grid">
+            <!-- Вывод номера билета -->
+            <div class="ticket-box-names">
+                <h3 class="ticket-box--count">Билет #{{ticket_number}}</h3>
+                <ul class="ticket-questions">
+                    <!-- Вывод вопросов билета -->
+                    {{#ticket}}
+                    <li class="ticket-questions--id">Question ID: {{.}}</li>
+                    {{/ticket}}
+                </ul>
+            </div>
+            <!-- Пользователи билета -->
+            <div class="ticket-users">
+                <h3 class="ticket-box--users">Пользователи</h3>
+                {{#userid}}
+                <p>User ID: {{userid}}</p>
+                {{/userid}}
+                {{^userid}}
+                <p class="no-users">Билет пустой</p>
+                {{/userid}}
+            </div>
+            <!-- Настройки билета -->
+            <div class="ticket-settings">
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--delete-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="delete_ticket" />
+                    <button class="ticket-settings--delete setting">Удалить</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--edit-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                        <input type="hidden" name="action" value="setting_ticket" />
+                    <button class="ticket-settings--setting setting">Редактировать</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--view-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="view_ticket" />
+                    <button class="ticket-settings--view setting">Посмотреть</button>
+                </form>
+                <form action="/mod/exam/practic/task/manage/ticket.php" method="post" class="ticket-settings--view-form">
+                    <input type="hidden" name="ticketid" value="{{ticketid}}" />
+                    <input type="hidden" name="id" value="{{id}}" />
+                    <input type="hidden" name="action" value="move_in_module" />
+                    <button class="ticket-settings--view setting">Учитывать билет</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{/important}}
+</div>

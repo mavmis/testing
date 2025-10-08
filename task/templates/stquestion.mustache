@@ -1,0 +1,44 @@
+<div class="question">
+    {{#important}}
+    <div class="container--important">
+        <div class="question--name">
+            <div class="question--name--head">
+                <h1>Название вопроса: </h1>
+            </div>
+            <div class="question--name--block">
+                <p class="name--block--text">{{name}}</p>
+            </div>
+        </div>
+        <div class="question--block">
+            <h1 class="question--block--text">Описание вопроса: </h1>
+            <div class="block--text">
+                {{{description}}}
+            </div>
+        </div>
+        <div class="setting">
+
+        </div>
+    </div>
+    {{/important}}
+    {{^important}}
+    <div class="container--no-important">
+        <div class="question--name">
+            <div class="question--name--head">
+                <h1>Название вопроса: </h1>
+            </div>
+            <div class="question--name--block">
+                <p class="name--block--text">{{name}}</p>
+            </div>
+        </div>
+        <div class="question--block">
+            <h1 class="question--block--text">Описание вопроса: </h1>
+            <div class="block--text">
+                {{{description}}}
+            </div>
+            <div class="setting">
+
+            </div>
+        </div>
+    </div>
+    {{/important}}
+</div>

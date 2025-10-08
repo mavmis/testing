@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/exam/practic/task/db" VERSION="20120122" COMMENT="XMLDB file for Moodle mod/exam"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../../../lib/xmldb/xmldb.xsd"
+>
+    <TABLES>
+        <TABLE NAME="examtask" COMMENT="Defines mtexts">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="quizid" TYPE="int" LENGTH="10" NOTNULL="false" DEFAULT="0"
+                       SEQUENCE="false"/>
+                <FIELD NAME="include_theory" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+                <FIELD NAME="include_practic" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+                <FIELD NAME="include_quiz" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+                <FIELD NAME="quiz_weightingrade" TYPE="float" LENGTH="6" NOTNULL="true" DEFAULT="0.00"
+                       SEQUENCE="false" DECIMALS="2"/>
+                <FIELD NAME="practic_weightingrade" TYPE="float" LENGTH="6" NOTNULL="true" DEFAULT="0.00"
+                       SEQUENCE="false" DECIMALS="2"/>
+                <FIELD NAME="theory_weightingrade" TYPE="float" LENGTH="6" NOTNULL="true" DEFAULT="0.00"
+                       SEQUENCE="false" DECIMALS="2"/>
+                <FIELD NAME="submissiondrafts" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"
+                       COMMENT="If true, assignment submissions will be considered drafts until the student clicks on the submit assignmnet button."/>
+                <FIELD NAME="requiresubmissionstatement" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"
+                       COMMENT="Forces the student to accept a submission statement when submitting an assignment"/>
+                <FIELD NAME="deleteaccess" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="attemptreopenmethod" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="none" SEQUENCE="false"
+                       COMMENT="How to determine when students are allowed to open a new submission. Valid options are none, manual, untilpass"/>
+                <FIELD NAME="maxattempts" TYPE="int" LENGTH="6" NOTNULL="true" DEFAULT="-1" SEQUENCE="false"
+                       COMMENT="What is the maximum number of student attempts allowed for this assignment? -1 means unlimited."/>
+                <FIELD NAME="timelimit_task" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="comment_task" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"
+                       COMMENT="If true, assignment submissions will be considered drafts until the student clicks on the submit assignmnet button."/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="course" UNIQUE="false" FIELDS="course"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_tickets" COMMENT="Stores disciplines linked to course modules">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" UNSIGNED="true" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="content" TYPE="text" NOTNULL="true" SEQUENCE="false"
+                       COMMENT="Content of the discipline ticket json"/>
+                <FIELD NAME="examtaskid" TYPE="int" LENGTH="10" UNSIGNED="true" NOTNULL="true" SEQUENCE="false"/>
+                <FIELD NAME="courseid" TYPE="int" LENGTH="10" UNSIGNED="true" NOTNULL="true"
+                       SEQUENCE="false"/>
+                <FIELD NAME="important" TYPE="int" LENGTH="1" UNSIGNED="true" NOTNULL="true"
+                       SEQUENCE="false"/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" SEQUENCE="false" UNSIGNED="true"
+                       NOTNULL="true" COMMENT="Timestamp of creation"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="examtask_fk_id" TYPE="foreign" FIELDS="examtaskid" REFTABLE="examtask" REFFIELDS="id"/>
+                <KEY NAME="course_fk_id" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="examtask_fk_id" UNIQUE="false" FIELDS="examtaskid"/>
+                <INDEX NAME="course_fk_id" UNIQUE="false" FIELDS="courseid"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_answers" COMMENT="Defines examtask answers to tickets">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="examtaskid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+                <FIELD NAME="ticketid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+                <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+
+                <FIELD NAME="content" SEQUENCE="false" TYPE="text" NOTNULL="true"/>
+                <FIELD NAME="status" SEQUENCE="false" TYPE="int" LENGTH="2" NOTNULL="true"/>
+                <FIELD NAME="attempt" SEQUENCE="false" TYPE="int" LENGTH="5" NOTNULL="true"/>
+
+                <FIELD NAME="answer" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+                <FIELD NAME="answerformat" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="examtask_fk_id" TYPE="foreign" FIELDS="examtaskid" REFTABLE="examtask" REFFIELDS="id"/>
+                <KEY NAME="ticket_fk_id" TYPE="foreign" FIELDS="ticketid" REFTABLE="examtask_tickets"
+                     REFFIELDS="id"/>
+                <KEY NAME="user_fk_id" TYPE="foreign" FIELDS="userid" REFTABLE="users" REFFIELDS="id"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="examtask_fk_id" UNIQUE="false" FIELDS="examtaskid"/>
+                <INDEX NAME="ticket_fk_id" UNIQUE="false" FIELDS="ticketid"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_question" COMMENT="Вопросы для билетов">
+            <FIELDS>
+                <FIELD NAME="id" SEQUENCE="true" LENGTH="10" TYPE="int" NOTNULL="true"/>
+                <FIELD NAME="name" SEQUENCE="false" TYPE="text" NOTNULL="true"/>
+                <FIELD NAME="description" SEQUENCE="false" TYPE="text" NOTNULL="true"/>
+                <FIELD NAME="format" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+                <FIELD NAME="type" TYPE="int" LENGTH="2" NOTNULL="false" SEQUENCE="false"/>
+                <FIELD NAME="important" SEQUENCE="false" TYPE="int" LENGTH="2" NOTNULL="false"
+                       DEFAULT="0" COMMENT="Признак значимости вопроса"/>
+                <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"
+                       COMMENT="Указывает на course для которого был создан вопрос."/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false" COMMENT="Время создания элемента"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"
+                       SEQUENCE="false" COMMENT="Время обновления элемента"/>
+            </FIELDS>
+
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="course_fk_id" TYPE="foreign" FIELDS="course" REFTABLE="courses" REFFIELDS="id"/>
+            </KEYS>
+
+            <INDEXES>
+                <INDEX NAME="course" UNIQUE="false" FIELDS="course"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_grades" COMMENT="Grades for exam actiivty module.">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="exam" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"
+                       COMMENT="Exam id"/>
+                <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"
+                       COMMENT="User id."/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="grader" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="grade" TYPE="number" LENGTH="10" NOTNULL="false" DEFAULT="0" SEQUENCE="false"
+                       DECIMALS="5"/>
+                <FIELD NAME="attemptnumber" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="tasktype" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="exam" TYPE="foreign" FIELDS="exam" REFTABLE="exam" REFFIELDS="id"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+                <INDEX NAME="grader" UNIQUE="false" FIELDS="grader"/>
+                <INDEX NAME="attemptnumber" UNIQUE="false" FIELDS="attemptnumber"/>
+                <INDEX NAME="uniqueattemptgrade" UNIQUE="false" FIELDS="exam, userid, attemptnumber"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_comments" COMMENT="Text feedback for submitted exam">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="exam" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="grader" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+                <FIELD NAME="commenttext" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The feedback text"/>
+                <FIELD NAME="commentformat" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The feedback text format"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="exam" TYPE="foreign" FIELDS="exam" REFTABLE="exam" REFFIELDS="id"/>
+                <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="users" REFFIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="examtask_attempt_reopen" COMMENT="Manual attempt reopening for students">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="examtaskid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Reference to examtask"/>
+                <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Reference to user"/>
+                <FIELD NAME="allowed" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1=allowed, 0=not allowed"/>
+                <FIELD NAME="reopenedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="User ID who reopened the attempt"/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timestamp when attempt was reopened"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timestamp when record was modified"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="examtask_fk_id" TYPE="foreign" FIELDS="examtaskid" REFTABLE="examtask" REFFIELDS="id"/>
+                <KEY NAME="user_fk_id" TYPE="foreign" FIELDS="userid" REFTABLE="users" REFFIELDS="id"/>
+                <KEY NAME="reopenedby_fk_id" TYPE="foreign" FIELDS="reopenedby" REFTABLE="users" REFFIELDS="id"/>
+                <KEY NAME="examtask_user_unique" TYPE="unique" FIELDS="examtaskid,userid" COMMENT="One reopening record per user per examtask"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="examtaskid_index" UNIQUE="false" FIELDS="examtaskid"/>
+                <INDEX NAME="userid_index" UNIQUE="false" FIELDS="userid"/>
+                <INDEX NAME="allowed_index" UNIQUE="false" FIELDS="allowed"/>
+                <INDEX NAME="reopenedby_index" UNIQUE="false" FIELDS="reopenedby"/>
+            </INDEXES>
+        </TABLE>
+        <TABLE NAME="examtask_attempt" COMMENT="Attempt for task">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="examtaskid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Reference to examtask"/>
+                <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Reference to user"/>
+                <FIELD NAME="timestart" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timestamp when user started the attempt"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+                <KEY NAME="examtask_fk_id" TYPE="foreign" FIELDS="examtaskid" REFTABLE="examtask" REFFIELDS="id"/>
+                <KEY NAME="user_fk_id" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+                <KEY NAME="examtask_user_unique" TYPE="unique" FIELDS="examtaskid,userid"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="examtaskid_index" UNIQUE="false" FIELDS="examtaskid"/>
+                <INDEX NAME="userid_index" UNIQUE="false" FIELDS="userid"/>
+            </INDEXES>
+        </TABLE>
+
+    </TABLES>
+</XMLDB>

@@ -1,0 +1,45 @@
+<div>
+    <article class="ticket-article">
+        <section class="ticket-block" id="current-ticket">
+            <h3 class="ticket-head">Содержимое билета</h3>
+            <ul class="question-list">
+                {{#question_in_ticket}}
+                <li class="question-in-list">
+                    <span class="question-in-list--id hidden">{{id}}</span>
+                    <span class="question-in-list--name">{{name}}</span>
+                    <span class="question-in-list--description">{{{description}}}</span>
+                </li>
+                {{/question_in_ticket}}
+
+                {{^question_in_ticket}}
+                <li class="no-question">
+                    <span class="no-question--text">Нет вопросов</span>
+                </li>
+                {{/question_in_ticket}}
+
+            </ul>
+        </section>
+        <section class="question-buttons" id="setting-buttons">
+            <button type="button" id="add-question-btn">Добавить</button>
+            <button type="button" id="remove-question-btn">Убрать</button>
+        </section>
+        <section class="ticket-block" id="new-tickets">
+            <h3 class="ticket-head">Банк вопросов</h3>
+            <ul class="old-question-list">
+                {{#question_in_course}}
+                <li class="question-in-list">
+                    <span class="question-in-list--id hidden">{{id}}</span>
+                    <span class="question-in-list--name">{{name}}</span>
+                    <span class="question-in-list--description">{{{description}}}</span>
+                </li>
+                {{/question_in_course}}
+                {{^question_in_course}}
+                <li class="no-question">
+                    <span class="no-question--text">Нет вопросов</span>
+                </li>
+                {{/question_in_course}}
+
+            </ul>
+        </section>
+    </article>
+</div>

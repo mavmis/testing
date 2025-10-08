@@ -1,0 +1,30 @@
+<div class="grade-box box">
+    <section class="info">
+        <form action="/mod/exam/practic/task/setstgrade/" method="POST" class="grade-form">
+            <input name="token" type="hidden" value="{{token}}"/>
+            <input name="userid" type="hidden" value="{{userid}}"/>
+            <div class="info-item help-usr">
+                <img src="{{iconurl}}" alt="User Icon" class="user-icon">
+            </div>
+            <div class="info-item firstname">
+                <span class="label">Фамилия:</span>
+                <span class="value">{{firstname}}</span>
+            </div>
+            <div class="info-item lastname">
+                <span class="label">Имя:</span>
+                <span class="value">{{lastname}}</span>
+            </div>
+            <div class="info-item grade">
+                <label for="grade" class="label">Оценка</label>
+                <input name="grade" type="number" value="{{grade}}" class="grade-input"/>
+            </div>
+            <div class="info-item grade">
+                <span class="label">Статус ответа:</span>
+                <span class="value">{{status}}</span>
+            </div>
+            <div class="buttons">
+                <input type='submit' class="c-button" value="Поставить" />
+            </div>
+        </form>
+    </section>
+</div>

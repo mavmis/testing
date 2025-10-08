@@ -1,0 +1,91 @@
+<div class="question">
+    {{#important}}
+    <div class="container--important">
+        <div class="question--name">
+            <div class="question--name--head">
+                <h1>Название вопроса: </h1>
+            </div>
+            <div class="question--name--block">
+                <p class="name--block--text">{{name}}</p>
+            </div>
+        </div>
+        <div class="question--block">
+            <h1 class="question--block--text">Описание вопроса: </h1>
+            <div class="block--text">
+                {{{description}}}
+            </div>
+        </div>
+        <div class="setting">
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="delete_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-delete" value="Удалить" />
+                </div>
+            </form>
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="setting_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-setting" value="Редактировать" />
+                </div>
+            </form>
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="view_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-view" value="Посмотреть" />
+                </div>
+            </form>
+        </div>
+    </div>
+    {{/important}}
+
+    {{^important}}
+    <div class="container--no-important">
+        <div class="question--name">
+            <div class="question--name--head">
+                <h1>Название вопроса: </h1>
+            </div>
+            <div class="question--name--block">
+                <p class="name--block--text">{{name}}</p>
+            </div>
+        </div>
+        <div class="question--block">
+            <h1 class="question--block--text">Описание вопроса: </h1>
+            <div class="block--text">
+                {{{description}}}
+            </div>
+        </div>
+        <div class="setting">
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="delete_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-delete" value="Удалить" />
+                </div>
+            </form>
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="setting_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-setting" value="Редактировать" />
+                </div>
+            </form>
+            <form action="/mod/exam/practic/task/manage/" method="POST" class="question-form">
+                <input name="id" type="hidden" value="{{cmid}}"/>
+                <input name="qid" type="hidden" value="{{id}}"/>
+                <input name="action" type="hidden" value="view_question"/>
+                <div class="buttons">
+                    <input type='submit' class="c-button c-button-view" value="Посмотреть" />
+                </div>
+            </form>
+        </div>
+    </div>
+    {{/important}}
+</div>

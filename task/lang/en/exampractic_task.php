@@ -1,0 +1,213 @@
+<?php
+/**
+ * Strings for the examaccess_ipaddress plugin.
+ *
+ * @package    examaccess
+ * @subpackage ipaddress
+ * @copyright  2011 The Open University
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['apply'] = 'Apply';
+$string['select'] = 'Select';
+$string['status'] = 'Status';
+$string['theory_weight_grade'] = 'Theory Weight';
+$string['quiz_weight_grade'] = 'Quiz Weight';
+$string['practice_weight_grade'] = 'Practical Weight';
+$string['theory_grade'] = 'Theory Grade';
+$string['quiz_grade'] = 'Quiz Grade';
+$string['practice_grade'] = 'Practical Grade';
+$string['finalgrade'] = 'Final Grade';
+$string['answertime'] = 'Last Updated (Answer)';
+$string['answer'] = 'Ticket Answer';
+$string['comment'] = 'Comment';
+$string['gradetime'] = 'Last Updated (Grade)';
+$string['examtask_comment'] = 'Teacher Feedback';
+$string['actions'] = 'Edit';
+$string['viewanswer'] = 'View Answer';
+$string['grading'] = 'Grading';
+$string['graded'] = 'Graded';
+$string['grade'] = 'Grade';
+$string['gradeoutof'] = 'Grade (out of {$a})';
+$string['deadline'] = 'Deadline';
+$string['answer_on_theorypractic'] = "Respond to theory and practice";
+$string['feedback'] = 'Feedback';
+$string['pluginname'] = 'Practice exam';
+$string['privacy:metadata'] = 'The IP address exam access rule plugin does not store any personal data.';
+$string['subnetwrong'] = 'This exam is only accessible from certain locations, and this computer is not on the allowed list.';
+$string['ticket'] = "Билет";
+$string['tickets'] = "Билеты";
+$string['select_question_type'] = 'Select question type';
+$string['archive'] = 'Archive';
+$string['create'] = 'Create';
+$string['view'] = 'View';
+$string['comment'] = 'Comment';
+$string['timemodified'] = 'Date modified';
+$string['grade_status'] = 'Grade status';
+$string['answer_status'] = 'Answer status';
+$string['answerperpage'] = "Answer per page";
+$string['create_tickets'] = 'Create tickets';
+$string['create_ticket'] = 'Create ticket';
+$string['manage_tickets'] = 'Manage tickets';
+$string['manage_ticket'] = 'Manage ticket';
+$string['view_ticket'] = 'View ticket';
+$string['view_tickets'] = 'View tickets';
+$string['old_tickets'] = 'Old tickets';
+$string['old_ticket'] = 'Old ticket';
+$string['archive_tickets'] = 'Archive tickets';
+$string["view_st_stats"] = "View students stats";
+$string["results"] = "Results";
+
+$string['add_questions'] = 'Add questions';
+$string['add_question'] = 'Add question';
+$string['create_question'] = 'Create question';
+$string['delete_question'] = 'Delete question';
+$string['delete_questions'] = 'Delete questions';
+$string['view_question'] = 'View question';
+$string['view_questions'] = 'View questions';
+
+$string['theorypractic_part'] = 'Exam practice and theory';
+$string['theory_part'] = 'Теоретическая часть';
+$string['practic_part'] = 'Практическая часть';
+$string['post_answer'] = 'Post answer';
+$string['save'] = 'Save';
+
+$string['numeric'] = "Поле должно содержать только числовые данные";
+$string['tickets_count'] = 'Tickets count';
+$string['questions_count'] = 'Questions count';
+$string['tickets_management'] = 'Управление билетами';
+$string['important'] = 'Признак значимости';
+$string['important_help'] = 'Признак значимости означает то что вопрос должен учитываться в билете, в противном случае он не учитывается';
+$string['questionname'] = 'Название вопроса';
+$string['no_tickets_found'] = 'Нет билетов.';
+$string['view_all_answers'] = 'View all answers';
+
+$string["practic_question"] = 'Практический вопрос';
+$string["theory_question"] = 'Теоретический вопрос';
+$string["actually_tickets"] = 'Actually tickets';
+$string['confirm_start_exam'] = "Are you sure you want to start the exam answering process?";
+$string['add_answer'] = 'Add answer';
+$string['start_exam'] = 'Start exam';
+$string['generaltable_header'] = 'Answer status';
+$string['no_actually_tickets_found'] = 'Пока не добавленно ни одного билета';
+$string['backto_module'] = 'Вернуться на страницу модуля';
+$string['back'] = 'Back';
+$string['answertext'] = 'Answer text';
+$string['ticketnum'] = 'Ticket №{$a}';
+
+$string['ticketnum'] = 'Ticket №{$a}';
+$string['questions'] = 'Questions';
+$string['delete_answer_exam'] = 'Delete answer';
+$string['edit_answer_exam'] = 'Edit answer';
+$string['confirm_delete_exam'] = 'Do you really want to irrevocably delete the answer to this module element?';
+$string['graded'] = 'Assessed';
+$string['no_answers'] = 'No answer';
+$string['count_users'] = 'Users';
+$string['count_answers'] = 'Answers';
+$string['count_need_grade'] = 'Need Grade';
+$string['summary_grade'] = 'Grade resume';
+$string['timelimit'] = 'Timelimit';
+
+$string['task_grading'] = 'View answers';
+$string['task_grader'] = 'Evaluate works';
+$string['task_grade'] = 'Evaluate work';
+$string['timelimit_help'] = "If enabled, the time limit is displayed on the home page, and a countdown timer appears in the exam navigation bar.";
+$string['previous_user'] = 'Предыдущий пользователя';
+$string['edit_user'] = 'Изменить пользователя';
+$string['autocomplete_suggestions'] = 'Предложения';
+$string['next_user'] = 'Следующий пользователь';
+$string['reset_table'] = 'Сбросить настройки таблицы';
+$string['user-filters'] = 'Фильтр пользователей';
+$string['of'] = ' из ';
+$string['requiregrading'] = 'Требуют оценки';
+$string['notsubmitted'] = 'Not submited';
+$string['none_filter'] = 'Сбросить фильтр';
+$string['save_return'] = 'Save and show the next';
+$string['cancel'] = 'Cancel';
+$string['answer'] = 'Answer';
+$string['grade'] = 'Grade';
+$string['no_answer_submitted'] = 'No answer submitted';
+$string['no_tickets_found_st'] = 'A ticket for a student was not found';
+$string['no_answer_st'] = 'No student answer';
+$string['error_max_grade'] = 'The assessment cannot be higher than the maximum: {$a}';
+$string['grader'] = 'Grader';
+$string['controller_not_process'] = 'Redirect, the controller could not process the event or you have no right...';
+$string['max_grade'] = 'Max grade';
+$string['current_grade'] = 'Current grade';
+$string['submission_time'] = 'Submission time';
+$string['due_date'] = 'Due date';
+$string['submission_status'] = 'Submission status';
+$string['late_submission'] = 'Late submission';
+$string['on_time'] = 'On time';
+$string['post_date'] = 'The deadline for delivery:';
+$string['answer_status'] = 'Answer status';
+$string['grade_status'] = 'Grading status';
+$string['timemodified'] = 'Last modified';
+$string['answer'] = 'Answer';
+$string['comment'] = 'Comment';
+$string['graded'] = 'Graded';
+$string['not_graded'] = 'Not graded';
+$string['no_data'] = '-';
+$string['sent_to_grade'] = 'Sent to grade';
+$string['sent_to_regrade'] = 'Sent to regrade';
+$string['answer_status_on_time'] = 'Sent on time for grading: {$a}';
+$string['answer_status_late'] = 'Sent late for grading: {$a}';
+$string['answer_status_no_answer'] = 'The answers are not yet presented';
+$string['availablefrom'] = 'Open';
+$string['availableuntil'] = 'Close: ';
+$string['grades'] = 'Grades';
+$string['addattempt'] = 'Add attempt';
+$string['viewanswers'] = 'View answers';
+$string['viewanswer'] = 'View answer';
+$string['practical'] = 'practical';
+$string['theoretical'] = 'theoretical';
+$string['tasktype'] = 'Task type';
+$string['status'] = 'Status';
+$string['description'] = 'Description';
+$string['name_quesiton'] = 'Question name';
+$string['error_positive_number'] = 'Positive number';
+$string['theory_questions_count'] = 'Theory questions count';
+$string['practice_questions_count'] = 'Practice questions count';
+$string['question_count_null'] = 'Question count can not be null';
+$string['not_enough_theory_questions'] = 'Not enough theory questions';
+$string['not_enough_practice_questions'] = 'Not enough practice questions';
+$string['important_in_procces'] = 'Important in process';
+$string['settings'] = 'Settings';
+$string['create_questions'] = 'Creating questions';
+$string['setting_question'] = 'Setting question';
+$string['error_min_grade'] = 'The assessment cannot be low than the minimum: {$a}';
+$string['maximumgrade'] = 'Maximum grade';
+$string['maximumgrade_help'] = 'Maximum grade for instance course module';
+$string['gradeerror'] = 'Please enter a valid grade';
+$string['customgrade'] = 'Custom grade';
+$string['delete_ticket'] = 'Delete ticket';
+$string['archive_ticket'] = 'Archive ticket';
+$string['edit_ticket'] = 'Edit ticket';
+$string['move_out_module'] = 'Move in archive';
+$string['move_in_module'] = 'Move in module';
+$string['total_attempts'] = 'Total attempts for ticket';
+$string['used_attempts'] = 'Used attempts';
+$string['ticket_in_bank'] = 'Ticket in bank';
+$string['ticket_snapshot'] = 'The ticket to which is given an answer';
+$string['nouserstograde'] = 'No users in course to grade';
+$string['module'] = "Module";
+$string["ticket_deleted"] = 'Ticket this id: {$a} deleted.';
+$string["ticket_delete_error"] = 'ERROR: ticket ID {$a} not found or not related to discipline.';
+$string['setting_ticket'] = 'Setting ticket';
+
+$string['nofilter'] = 'No filter';
+$string['hasfeedback'] = 'Has feedback and grade';
+$string['nofeedback'] = 'No feedback';
+
+$string['options'] = 'Options';
+$string['showmorestats'] = 'Show more stats';
+$string['showmorestats_help'] = 'Show more statistics. For example, the details of getting the final score by multiplying the weights by the part scores.';
+$string['calculated_grade'] = 'Calculated: {$a}';
+$string['weighted_grade'] = 'Weight: {$a->weight} × Grade = {$a->calculated}';
+$string['theory'] = "theory";
+$string['practice'] = "practice";
+$string['quiz'] = "quiz";
+$string['calculation']= 'calculation';

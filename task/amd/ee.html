@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+.path
+    .ticket-article {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    /* Заголовки */
+    .ticket-head {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #4a90e2;
+        padding-bottom: 6px;
+        color: #2c3e50;
+    }
+
+    /* Списки вопросов и пользователей */
+    .question-list,
+    .user-list,
+    .old-question-list,
+    .course-user-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Элемент вопроса */
+    .question-in-list,
+    .user-in-list {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        margin-bottom: 6px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        cursor: default;
+        transition: background-color 0.3s ease;
+    }
+
+    .question-in-list:hover,
+    .user-in-list:hover {
+        background-color: #e6f0ff;
+    }
+
+    /* Скрытые ID */
+    .hidden {
+        display: none;
+    }
+
+    /* Название вопроса / пользователя - фиксированная ширина */
+    .question-in-list--name,
+    .user-in-list--name {
+        flex: 0 0 100px;
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    /* Описание вопроса с обрезкой текста */
+    .question-in-list--description {
+        flex: 1;
+        white-space: nowrap; /* Запрет переноса */
+        overflow: hidden; /* Скрыть переполнение */
+        text-overflow: ellipsis; /* Многоточие в конце */
+        color: #555;
+        font-style: italic;
+    }
+
+    /* Сообщения "Нет вопросов/пользователей" */
+    .no-question--text,
+    .no-user--text {
+        display: block;
+        padding: 10px;
+        color: #999;
+        font-style: italic;
+        text-align: center;
+    }
+
+    /* Кнопки */
+    #setting-buttons {
+        margin: 15px 0;
+        display: flex;
+        gap: 12px;
+    }
+
+    #setting-buttons button {
+        padding: 8px 18px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 5px;
+        background-color: #4a90e2;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+    }
+
+    #setting-buttons button:hover {
+        background-color: #357abd;
+    }
+
+    /* Кнопка "Назад" */
+    .back_btn {
+        display: inline-block;
+        margin: 20px auto;
+        padding: 10px 22px;
+        background-color: #7f8c8d;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+
+    .back_btn:hover {
+        background-color: #636e72;
+    }
+
+    /* Панель пользователей */
+    .user-panel {
+        text-align: center;
+        font-size: 1.6rem;
+        margin: 30px 0 10px;
+        color: #2c3e50;
+    }
+
+    .question-in-list,
+    .user-in-list {
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .question-in-list.selected,
+    .user-in-list.selected {
+        background: #e6f0ff;
+        transform: scale(1.03);
+        box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
+    }
+
+    .question-in-list:hover,
+    .user-in-list:hover {
+        background: #f0f7ff;
+        transform: scale(1.015);
+        transition: background 0.25s, transform 0.2s;
+    }
+
+    #setting-buttons button,
+    .back_btn {
+        transition: background 0.25s, box-shadow 0.2s, transform 0.1s;
+    }
+
+    #setting-buttons button:hover,
+    .back_btn:hover {
+        background: #357abd;
+        box-shadow: 0 4px 16px rgba(74, 144, 226, 0.18);
+        transform: translateY(-2px) scale(1.04);
+    }
+
+    #setting-buttons button:active,
+    .back_btn:active {
+        background: #285180;
+        transform: scale(0.98);
+    }
+
+    .no-question,
+    .no-user {
+        opacity: 0;
+        animation: fadein 0.7s forwards;
+    }
+
+    .question-in-list,
+    .user-in-list {
+        cursor: pointer;
+    }
+
+    @keyframes fadein {
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 480px) {
+        .question-in-list--name,
+        .user-in-list--name {
+            flex: 0 0 80px;
+            font-size: 0.9rem;
+        }
+
+        #setting-buttons {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #setting-buttons button {
+            width: 100%;
+        }
+    }
+
+</style>
+<body>
+<div role="main">
+    <div>
+        <article class="ticket-article">
+            <section class="ticket-block" id="current-ticket">
+                <h3 class="ticket-head">Содержимое билета</h3>
+                <ul class="question-list">
+                    <li class="question-in-list">
+                        <span class="question-in-list--id hidden">2</span>
+                        <span class="question-in-list--name">Вопрос 1.</span>
+                        <span class="question-in-list--description">Вопрос 1. Практический</span>
+                    </li>
+                    <li class="question-in-list">
+                        <span class="question-in-list--id hidden">3</span>
+                        <span class="question-in-list--name">Вопрос 2.</span>
+                        <span class="question-in-list--description">Вопрос 2. Практический.</span>
+                    </li>
+                    <li class="question-in-list">
+                        <span class="question-in-list--id hidden">4</span>
+                        <span class="question-in-list--name">Вопрос 3.</span>
+                        <span class="question-in-list--description">Вопрос 3. Практический.</span>
+                    </li>
+                    <li class="question-in-list">
+                        <span class="question-in-list--id hidden">5</span>
+                        <span class="question-in-list--name">Вопрос 4.</span>
+                        <span class="question-in-list--description">Вопрос 4. Практический.</span>
+                    </li>
+                </ul>
+            </section>
+            <section class="question-buttons" id="setting-buttons">
+                <button type="button" id="add-question-btn">Добавить</button>
+                <button type="button" id="remove-question-btn">Убрать</button>
+            </section>
+            <section class="ticket-block" id="new-tickets">
+                <h3 class="ticket-head">Банк вопросов</h3>
+                <ul class="old-question-list">
+                    <li class="no-question">
+                        <span class="no-question--text">Нет вопросов</span>
+                    </li>
+
+                </ul>
+            </section>
+        </article>
+    </div>
+    <h1 class="user-panel"> Панель пользователей </h1>
+    <div>
+        <article class="ticket-article">
+            <section class="ticket-block" id="current-ticket">
+                <h3 class="ticket-head">Пользователи в билете</h3>
+                <ul class="user-list">
+                    <li class="user-in-list">
+                        <span class="user-in-list--id hidden">3</span>
+                        <span class="user-in-list--name">st1 st1</span>
+                    </li>
+                </ul>
+            </section>
+            <section class="user-buttons" id="setting-buttons">
+                <button type="button" id="add-user-btn">Добавить</button>
+                <button type="button" id="remove-user-btn">Убрать</button>
+            </section>
+            <section class="ticket-block" id="new-tickets">
+                <h3 class="ticket-head">Пользователи на курсе</h3>
+                <ul class="course-user-list">
+                    <li class="no-user">
+                        <span class="no-user--text">Нет пользователей</span>
+                    </li>
+                </ul>
+            </section>
+        </article>
+    </div>
+    <a class="btn btn-secondary back_btn" href="#">Назад</a></div>
+</body>
+</html>

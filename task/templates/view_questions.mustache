@@ -1,0 +1,10 @@
+{{#questions}}
+<div class="question">
+    <h3>Вопрос #{{question_number}}: {{question_name}}</h3>
+    <p><strong>Текст вопроса:</strong> {{question_text}}</p>
+</div>
+        {{/questions}}
+
+        {{^questions}}
+<p>Нет доступных вопросов для отображения.</p>
+        {{/questions}}
